@@ -1,0 +1,3 @@
+Applications connecting to the same member on the same overlay are potentially vulnerable to spoofing. To prevent this a subscriber secret is used. A subscriber sends a secret with every digest. If a subscriber is added to the member (first received digest) the secret will be recorded. All following `digest`, `digestSubscribe`, `digestUnsubscribe` and `digestExit` digests will be authenticated using the secret. If secrets don't match, messages will not be processed.
+
+If a subscriber intends changing the secret it has to send an explicit `digestExit` and connect to the member once again.
