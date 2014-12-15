@@ -39,8 +39,7 @@ Example request:
       "rack_name":
       "dev_rack1",
       "racks": { "dev_rack1": ["192.168.50.100"] } ,
-      "symmetric_key": "v3JElaRswYgxOt4b",
-      "iv": "wEKzHIGQDTdLknUE"
+      "symmetric_key": "v3JElaRswYgxOt4b"
     }' https://192.168.50.100:8080/overlays/gossiper_overlay_remote
 
 Response:
@@ -156,8 +155,7 @@ Response:
        "outgoing_data_buffer_size":16777216,
        "read_packet_count":5,
        "secret":"protected",
-       "symmetric_key":"protected",
-       "iv":"protected"},
+       "symmetric_key":"protected"},
       "operation":"configuration",
       "overlay":"gossiper_overlay_remote",
       "timestamp":1417714618}
