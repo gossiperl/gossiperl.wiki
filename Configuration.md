@@ -5,6 +5,7 @@ Configuring gossiperl daemon is done with an `/etc/gossiperl/settings.json` file
 ```
 {
   "rest_ssl": {
+    "cacertfile": "/etc/gossiperl/ssl/ca.crt",
     "certfile": "/etc/gossiperl/ssl/server.crt",
     "keyfile": "/etc/gossiperl/ssl/server.key"
   },
