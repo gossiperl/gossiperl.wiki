@@ -44,7 +44,7 @@ Example request:
 
 Response:
 
-    HTTP/1.1 200 OK
+    HTTP/1.1 201 Created
     connection: keep-alive
     server: Cowboy
     date: Thu, 04 Dec 2014 17:36:58 GMT
@@ -54,7 +54,7 @@ Response:
     
     {"token":"3a2ccfa1-44c5-49f1-af82-f934627c654d","overlays":["gossiper_overlay_remote"],"operation":"add_overlay","timestamp":1417714618}
 
-Success: `200 OK`.
+Success: `201 Created`.
 
 Errors:
 
@@ -273,7 +273,7 @@ Single property, example request:
 
 Response: Same as `GET /configuration/:overlay_name` response.
 
-Success: `200 OK`.
+Success: `202 Accepted`.
 
 Errors:
 
@@ -292,7 +292,7 @@ Example request:
 
 Response:
 
-    HTTP/1.1 200 OK
+    HTTP/1.1 202 Accepted
     connection: keep-alive
     server: Cowboy
     date: Thu, 04 Dec 2014 17:36:58 GMT
@@ -301,7 +301,7 @@ Response:
     
     {"overlays":[],"operation":"remove_overlay","timestamp":1417714618}
 
-Success: `200 OK`.
+Success: `202 Accepted`.
 
 Errors:
 
@@ -342,7 +342,7 @@ Send a digest and forward across the whole overlay (no recipient details):
 
 Response (both cases):
 
-    HTTP/1.1 200 OK
+    HTTP/1.1 202 Accepted
     connection: keep-alive
     server: Cowboy
     date: Thu, 04 Dec 2014 17:36:58 GMT
@@ -351,7 +351,7 @@ Response (both cases):
     
     {"status":"ok"}
 
-Success: `200 OK`.
+Success: `202 Accepted`.
 
 Errors:
 
