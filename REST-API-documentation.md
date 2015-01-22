@@ -418,8 +418,7 @@ Response:
     
     {"status":"reconfigured","operation":"reconfigure","timestamp":1417714618}
 
-Success: `202 Accepted` if `settings.json` exists.
-
+Success: `202 Accepted` if `settings.json` exists.  
 Success: `200 Accepted` if `settings.json` does not exist.
 
 Errors:
