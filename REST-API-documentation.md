@@ -409,7 +409,7 @@ Example request:
 
 Response:
 
-    HTTP/1.1 200 OK
+    HTTP/1.1 202 Accepted
     connection: keep-alive
     server: Cowboy
     date: Thu, 04 Dec 2014 17:36:58 GMT
@@ -418,7 +418,9 @@ Response:
     
     {"status":"reconfigured","operation":"reconfigure","timestamp":1417714618}
 
-Success: `200 OK`.
+Success: `202 Accepted` if `settings.json` exists.
+
+Success: `200 Accepted` if `settings.json` does not exist.
 
 Errors:
 
