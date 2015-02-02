@@ -2,6 +2,10 @@
 
 Every overlay consists of four components: `gossiperl_messaging`, `gossiperl_membership`, `gossiperl_encryption` and `gossiperl_subscriptions`. All of these run under a supervision of a single process - `gossiperl_overlay_sup`.
 
+<!---
+Comment
+--->
+
 ## Messaging
 
 This is the part responsible for UDP communication. Its task is to send digests out and receive them from other members. This component is where the identification of the incoming message happens. Supported messages are either dispatched to either `gossiperl_membership` or `gossiperl_subscriptions` workers (forwarded to other members who have subscriptions for them). If case of any failure and the messaging part being terminated, a supervisor will restart it.
