@@ -9,6 +9,7 @@
  - [Membership state tracking](membership-state-tracking)
  - [REST API documentation](rest-api-documentation)
  - [Multiple overlays](multiple-overlays)
+ - [Multicast overlays](multicast-overlays)
  - [Subscribers](subscribers)
  - [Distributed subscriptions - message bus](anatomy-of-an-overlay#distributed-subscriptions)
  - [Overlay security](overlay-security)

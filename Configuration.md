@@ -65,6 +65,7 @@ Configurable options:
 - `outgoing_data_buffer_size`: the size of the outgoing UDP data buffer, in bytes, defaults to `16777216` (16MB)
 - `read_packet_count`: configures erlang `inet read_packets` option; `read_packets`, from Erlang documentation (http://www.erlang.org/doc/man/inet.html#setopts-2): Sets the max number of UDP packets to read without intervention from the socket when data is available. When this many packets have been read and delivered to the destination process, new packets are not read until a new notification of available data has arrived. The default is 5, and if this parameter is set too high the system can become unresponsive due to UDP packet flooding.
 - `symmetric_key`: symmetric key to be used for digest encryption
+- `multicast`: multicast overlay settings, check [Multicast overlays](multicast-overlays) page for details
 
 Additional internal configuration options:
 
