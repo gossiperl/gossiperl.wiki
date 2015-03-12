@@ -1,5 +1,3 @@
-# Multicast overlays
-
 With gossiperl, it is possible to start an overlay over multicast. To do so, simply run this command:
 
     curl -i -k -u $REST_USER:$REST_PASS \
