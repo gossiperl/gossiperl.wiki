@@ -38,7 +38,7 @@ The reason for this is the following: the whole concept of gossiperl is to separ
 
 All gossiperl settings like `secret`, `quarantine_after`, and so on, are used for both connections. Reconfiguring an overlay affects both connections (but multicast settings apply to multicast connection only).
 
-## Setting up multicast
+## Setting up multicast on Ubuntu
 
 On Ubuntu it is as simple as:
 
@@ -58,3 +58,33 @@ To enable multicast:
 To disable:
 
     ifconfig eth(X) -multicast
+
+## Setting up multicast on OS X
+
+First, check if multicast is enabled:
+
+    ifconfig en0
+
+    en0: flags=8863<UP,BROADCAST,SMART,RUNNING,SIMPLEX,MULTICAST> mtu 1500
+            ether 28:cf:e9:13:8d:8d
+            inet6 fe80::2acf:e9ff:fe13:8d8d%en0 prefixlen 64 scopeid 0x4
+            inet 10.128.30.26 netmask 0xffffff00 broadcast 10.128.30.255
+            nd6 options=1<PERFORMNUD>
+            media: autoselect
+            status: active
+
+If flags contains `MULTICAST`, multicast is available. Time to check if multicast routing is available:
+
+    netstat -nr
+
+If the `Internet` table does not contain `224.0.0.0 – 239.255.255.255` route, a multicast address has to be added to the routes:
+
+    sudo route -nv add -net 224.0.0.251 -interface en0
+    netstat -nr | grep 224.0.0.
+    
+    224.0.0.251/32     1:0:5e:0:0:fb      UmLS            0        2     en0
+
+To delete the route:
+
+    sudo route -v delete -inet 224.0.0.251
+
