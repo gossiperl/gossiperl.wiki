@@ -36,6 +36,8 @@ A multicast overlay will attempting binding itself on two different ports:
 
 The reason for this is the following: the whole concept of gossiperl is to separate an overlay and local members. When an overlay is running in multicast, the local members, if they were to send data via the multicast address, this data would be broadcast to every overlay member. To solve this problem, an overlay also binds itself to `127.0.0.1:<multicast>.local_port`. The clients still connect to an overlay member via `localhost`, the data is then transferred between local and multicast connections as needed.
 
+**If the overlay is configured with an IPv6 address, the local connection will be bound to `::1` instead of `127.0.0.1`.**
+
 All gossiperl settings like `secret`, `quarantine_after`, and so on, are used for both connections. Reconfiguring an overlay affects both connections (but multicast settings apply to multicast connection only).
 
 ## Setting up multicast on Ubuntu

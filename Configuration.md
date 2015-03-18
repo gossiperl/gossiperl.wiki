@@ -38,6 +38,7 @@ Configuring gossiperl daemon is done with an `/etc/gossiperl/settings.json` file
 - `rest_user`: REST basic authentication credentials
 - `rest_num_acceptors`: number of Cowboy acceptors
 - `rest_port`: REST API port
+- `rest_ip`: IP address to bind REST API to, IPv6 address can be given; default is `0.0.0.0`
 - `statictics_backend`: configures statistics backend; currently only InfluxDB is supported; to switch statistics off, either remove the property or set `statictics_backend/enabled` to `false`
 
 The location of the `settings.json` file can't be changed. Any change in this file can be reloaded by daemon with a [POST call to `/reconfigure`](rest-api-documentation#reconfigure); this call requires superuser credentials.
@@ -47,9 +48,9 @@ The location of the `settings.json` file can't be changed. Any change in this fi
 Configurable options:
 
 - `member_name`: name of your gossip member, should be unique, if not unique, strange things may happen; defaults to `<overlay_name><overlay-ip-address>:<overlay-port>@<random-uuid>`, *can't be changed while overlay is running*
-- `ip`: IP port to bind gossip overlay on, use `<<"0,0,0,0">>` to bind on all interfaces, can't be changed while overlay is running; default is `<<"0.0.0.0">>`
-- `iface`: interface to bind on, if no interface with given name exists or interface does not have an IPv4 address assigned, an error will be returned, *can't be changed while overlay is running*
-- `ip_hint`: tell gossip overlay what is it's public IP address, some cloud providers (EC2 public IP is the most common example) do not provide public IP address in the interfaces list; `ip_hint` is used to tell gossip that an additional IP address should be included in `knownIps`; gossiperl uses `knownIps` to establish if an incoming gossip digest comes from the member itself
+- `ip`: IP address to bind gossip overlay on, use `<<"0,0,0,0">>` to bind on all interfaces, can't be changed while overlay is running, IPv6 is supported; default is `<<"0.0.0.0">>`
+- `iface`: interface to bind on, if no interface with given name exists or interface does not have an IP address assigned, an error will be returned, *can't be changed while overlay is running*
+- `ip_hint`: tell gossip overlay what is it's public IP address, some cloud providers (EC2 public IP is the most common example) do not provide public IP address in the interfaces list; `ip_hint` is used to tell gossip that an additional IP address should be included in `knownIps`; gossiperl uses `knownIps` to establish if an incoming gossip digest comes from the member itself, IPv6 addresses are supported
 - `port`: which port to bind an overlay to, *can't be changed while overlay is running*
 - `rack_name`: name of the rack this member belongs to; default is `default`
 - `racks`: list of racks, each rack is a list of seeds, *please consult Racks below for information regarding this configuration option*
@@ -76,11 +77,11 @@ Other options, these will be provided by the overlay after successful start:
 - `nameList`: name converted from an atom to string, used internally
 - `names`: a record containing identifiers of the overlay components and ETS tables, used internally by the overlay
 - `socket`: overlay UDP server socket
-- `knownIps`: a list of all IPv4 addresses on a given node, used to identify messages from the node itself, if `ip_hint` is given, it will be prepended to the list
+- `knownIps`: a list of all IP addresses on a given node, used to identify messages from the node itself, if `ip_hint` is given, it will be prepended to the list
 
 ### Notes
 
-If using `iface`, do not set `ip`. It will be set automatically upon resolving IPv4 of the interface.
+If using `iface`, do not set `ip`. It will be set automatically upon resolving first IP address of the interface.
 
 ## Racks
 
@@ -107,4 +108,4 @@ The minimal setting is as follows:
       "default": [ "ip1", "ip2", ... ]
     }
 
-Rack name defaults to `default`.
+Rack name defaults to `default`. Racks support IPv6 addresses.

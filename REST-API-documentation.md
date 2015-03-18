@@ -63,6 +63,34 @@ Errors:
 - `412`: REST credentials not configured
 - `500`: internal error
 
+Other examples:
+
+    # multicast overlay:
+    curl -i -k -u $REST_USER:$REST_PASS \
+      -X POST \
+      -H 'Contetnt-Type: application/json; charset=utf-8' -d '{
+      "multicast": {
+        "ip": "224.0.0.251",
+        "ttl": 4,
+        "local_iface_address":
+        "0.0.0.0"
+      },
+      "port": 6666,
+      "symmetric_key": "v3JElaRswYgxOt4b"
+    }' https://192.168.50.100:8080/overlays/gossiper_overlay_remote
+
+    # IPv6:
+    curl -i -k -u $REST_USER:$REST_PASS \
+      -X POST \
+      -H 'Contetnt-Type: application/json; charset=utf-8' -d '{
+      "ip": "::",
+      "port": 6666,
+      "rack_name":
+      "dev_rack1",
+      "racks": { "dev_rack1": ["2001:0db8:0:f101::1"] } ,
+      "symmetric_key": "v3JElaRswYgxOt4b"
+    }' https://192.168.50.100:8080/overlays/gossiper_overlay_remote
+
 ### List overlays
 
 `GET /overlays`: list gossiperl overlays
