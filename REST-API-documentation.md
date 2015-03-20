@@ -241,7 +241,7 @@ Errors:
 
 ### Get statistics
 
-`GET /statistics/:overlay_name[/:window]`: get overlay statistics for a given time window. Supported windows: `total`, `1d`, `12h`, `6h`, `3h`, `1h`, `30m`, `10m` and `1m`. Default window is `total`.
+`GET /statistics/:overlay_name[/:window]`: get overlay statistics for a given time window. Supported windows are provided by the statistic recorder backend.
 
 Example request:
 

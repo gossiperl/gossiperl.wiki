@@ -21,13 +21,10 @@ Configuring gossiperl daemon is done with an `/etc/gossiperl/settings.json` file
   "rest_port": 8080,
   "statictics_backend": {
     "enabled": true,
-    "influxdb": {
-      "host": "127.0.0.1",
-      "port": 8086,
-      "username": "root",
-      "password": "root",
-      "protocol": "http",
-      "timeout": 5000
+    "engine": "<engine-name>",
+    "<engine-name>": {
+      "engine_property": "value",
+      ...
     }
   }
 }
@@ -39,9 +36,9 @@ Configuring gossiperl daemon is done with an `/etc/gossiperl/settings.json` file
 - `rest_num_acceptors`: number of Cowboy acceptors
 - `rest_port`: REST API port
 - `rest_ip`: IP address to bind REST API to, IPv6 address can be given; default is `0.0.0.0`
-- `statictics_backend`: configures statistics backend; currently only InfluxDB is supported; to switch statistics off, either remove the property or set `statictics_backend/enabled` to `false`
+- `statictics_backend`: configures statistics backend; to switch statistics off, either remove the property or set `statictics_backend/enabled` to `false`; [more about statistics](Statistics)
 
-The location of the `settings.json` file can't be changed. Any change in this file can be reloaded by daemon with a [POST call to `/reconfigure`](rest-api-documentation#reconfigure); this call requires superuser credentials.
+The location of the `settings.json` file can't be changed. Any change in this file can be reloaded with a [POST call to `/reconfigure`](rest-api-documentation#reconfigure); this call requires superuser credentials.
 
 ## Overlay configuration
 

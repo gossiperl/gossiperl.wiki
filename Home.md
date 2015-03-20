@@ -28,6 +28,7 @@
  - [Flow diagrams](gossiperl-digests#flow-diagrams)
 - [Installation](installation)
 - [Configuration](configuration)
+ - [Statistics](Statistics)
 - [Apache Thrift](apache-thrift)
 - [Client libraries](client-libraries)
 - [Developing](developing)
